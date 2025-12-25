@@ -1,0 +1,82 @@
+s-a utilizat windows 11
+Python 3.13
+-------------------------------
+X=6
+Y=5
+-------------------------------
+
+Ex1.
+-Clasa Manager(Employee) mosteneste calsa Employee. Adica un manager este un tip de angajat.
+-mgr_count va tine doar evidenta managerilor
+-constructorul __init__ reia logica de initializare a managerului la care adauga self.tasks.update(tasks), self.department = f"F02_{department}" (fstring pt a vizualiza numele departamentului efectiv in afisare, Manager.mgr_count += 1.
+-metoda display_employee din Manager afiseaza la apel doar departamentul
+-am creat obiectele manager1 si manager2, employee1 si employee2 folosind clasele definite
+-afisam apoi nr. de angajati si manageri. avem 4 angajati pt ca si managerii sunt considerati angajati (constructorul din clasa Manager contine la randul sau ''Employee.empCount += 1'') si 2 manageri
+--------------------------------
+
+Ex2.
+1. Rulam py -m pip install pandas matplotlib in cmd pt a instala bibliotecile (pandas si matplotlib).
+2. codul este scirs intr-un newfile pe care il salvam in acelasi director cu data.csv!
+3. rulam grafice.py
+
+
+explicatii:
+
+df[col_durata] = pd.to_numeric(df[col_durata], errors='coerce')
+df[col_puls] = pd.to_numeric(df[col_puls], errors='coerce')
+
+A. Scopul Principal: pd.to_numeric()
+Funcția pd.to_numeric() din Pandas încearcă să convertească valorile dintr-o serie (coloană) la un tip de date numeric (int sau float).
+
+De ce este necesar? Deși coloanele Durata și Puls conțin predominant numere, când Pandas citește un fișier CSV, dacă găsește chiar și o singură valoare non-numerică (de exemplu, un text precum "N/A", "Niciuna", sau chiar un spațiu accidental), va clasifica întreaga coloană ca fiind de tip object (adică șiruri de caractere/text). Nu poți plota sau calcula media/suma pe o coloană de tip text.
+
+B. Gestionarea Erorilor: errors='coerce'
+Acesta este argumentul cheie:
+
+errors='coerce' îi spune lui Pandas: Dacă întâlnești o valoare care nu poate fi convertită la un număr (din orice motiv), nu te opri și nu arunca o eroare. În schimb, înlocuiește acea valoare problematică cu NaN.
+
+NaN (Not a Number) este valoarea standard folosită de Pandas pentru a marca datele lipsă sau invalide.
+
+Rezultat: După aceste două linii, coloanele df[col_durata] și df[col_puls] vor fi garantat de tip numeric. Toate valorile nevalide (text, spații goale etc.) vor fi transformate în NaN.
+
+----------------------
+
+df_clean = df.dropna(subset=[col_durata, col_puls])
+
+A. Funcția df.dropna()
+Funcția .dropna() este folosită pentru a elimina rândurile care conțin valori NaN.
+
+De ce este necesar? Deși am transformat datele nevalide în NaN (Pasul 1), aceste rânduri încă există și pot cauza probleme în calcule sau pot perturba vizualizarea. Prin eliminarea lor, obținem un set de date curat (df_clean) care conține doar rânduri cu valori numerice valide pentru coloanele noastre cheie.
+
+B. Argumentul subset=[...]
+subset=[col_durata, col_puls] îi spune funcției dropna(): Aplică regula de ștergere a rândurilor doar dacă acestea conțin NaN în aceste coloane (Durata și Puls).
+
+Fără subset: Pandas ar șterge rândul dacă oricare coloană din setul de date ar avea o valoare NaN.
+
+Cu subset: Pandas șterge rândul doar dacă valoarea NaN se află în Durata sau în Puls. Dacă alte coloane conțin NaN, dar Durata și Puls sunt valide, rândul este păstrat.
+
+--------------
+
+.reset_index(drop=True)
+
+A. Funcția .reset_index()
+Atunci când ștergi rânduri (folosind dropna), indexul original al rândurilor rămâne neschimbat. De exemplu, dacă ai șters rândul cu indexul 5, următorul index ar fi 6, apoi 7, lăsând un gol.
+
+.reset_index() rescrie indexul setului de date curățat, astfel încât acesta să fie o secvență continuă, începând de la 0, 1, 2, ...
+
+B. Argumentul drop=True
+drop=True îi spune funcției: Aruncă vechiul index (cel cu goluri). Nu îl salva ca pe o nouă coloană în DataFrame-ul curățat.
+
+Rezumatul întregii secvențe:
+
+"Ia coloanele Durata și Puls, asigură-te că sunt numerice, înlocuiește gunoiul cu NaN, șterge rândurile care conțin NaN doar în acele două coloane, și apoi re-numerotează rândurile rămase de la zero."
+-------------
+
+facut cu ajutorul gemini AI https://gemini.google.com/share/e073f2bc3d37
+
+
+
+
+
+
+
